@@ -33,14 +33,14 @@ export default function HeroBanner() {
         </div>
 
         <div className="relative mx-auto aspect-4/5 w-full max-w-sm rounded-4xl border border-border bg-white/45 p-4 shadow-2xl shadow-(--accent)/20 backdrop-blur sm:max-w-md">
-          <div className="grid h-full place-items-center overflow-hidden rounded-3xl border border-border bg-[linear-gradient(160deg,rgba(255,255,255,0.82),rgba(168,178,154,0.16))]">
-            <img
-              alt="Cute cartoon wedding couple celebrating with flowers and hearts"
-              className="h-full w-full object-cover object-center"
-              decoding="async"
-              src={heroCelebrationImage}
-            />
-          </div>
+          <div
+            aria-label="Cute cartoon wedding couple celebrating with flowers and hearts"
+            className="h-full rounded-3xl border border-border bg-cover bg-center bg-no-repeat"
+            role="img"
+            style={{
+              backgroundImage: `linear-gradient(160deg, rgba(255,255,255,0.18), rgba(168,178,154,0.08)), url("${heroCelebrationImage}")`,
+            }}
+          />
           <div className="absolute -bottom-6 -left-6 rounded-3xl border border-border bg-(--main-bg)/90 px-5 py-4 shadow-xl shadow-(--accent)/18 backdrop-blur">
             <span className="block text-xs uppercase tracking-[0.24em] text-accent">Current</span>
             <span className="mt-1 block text-lg font-semibold text-text">Hero Banner</span>
