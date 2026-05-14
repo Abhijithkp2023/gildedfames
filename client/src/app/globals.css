@@ -1,18 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --background: #070706;
-  --foreground: #fffce8;
-  --surface-strong: #171511;
-  --surface-muted: #27231b;
-  --surface-line: rgba(255, 252, 225, 0.14);
-  --gold: #f6d878;
-  --gold-soft: #fff0b6;
+  --main-bg: #faf8f3;
+  --section-alternate: #f2eee8;
+  --text: #2d2a26;
+  --accent: #b89b7a;
+  --secondary-accent: #a8b29a;
+  --border: #e7e1d8;
+  --background: var(--main-bg);
+  --foreground: var(--text);
+  --surface-strong: var(--text);
+  --surface-muted: var(--section-alternate);
+  --surface-line: var(--border);
+  --gold: var(--accent);
+  --gold-soft: var(--section-alternate);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-main-bg: var(--main-bg);
+  --color-section-alternate: var(--section-alternate);
+  --color-text: var(--text);
+  --color-accent: var(--accent);
+  --color-secondary-accent: var(--secondary-accent);
+  --color-border: var(--border);
   --color-surface-strong: var(--surface-strong);
   --color-surface-muted: var(--surface-muted);
   --color-gold: var(--gold);
@@ -41,8 +53,8 @@ body {
   left: 0;
   width: 100%;
   z-index: 60;
-  border-bottom: 1px solid rgba(255, 252, 225, 0.08);
-  background: rgba(7, 7, 6, 0.78);
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--main-bg) 88%, transparent);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -57,7 +69,7 @@ body {
 
 .site-header__brand,
 .site-header__nav-link {
-  color: var(--foreground);
+  color: var(--text);
   text-decoration: none;
 }
 
@@ -74,8 +86,8 @@ body {
   height: 2.25rem;
   place-items: center;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--gold), var(--gold-soft));
-  color: #100f0d;
+  background: linear-gradient(135deg, var(--accent), var(--secondary-accent));
+  color: var(--text);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: -0.05em;
@@ -94,13 +106,13 @@ body {
   gap: clamp(0.75rem, 2vw, 1.75rem);
   margin-left: auto;
   padding: 0.55rem 0.8rem;
-  border: 1px solid var(--surface-line);
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.035);
+  background: color-mix(in srgb, var(--section-alternate) 76%, transparent);
 }
 
 .site-header__nav-link {
-  color: rgba(255, 252, 232, 0.74);
+  color: color-mix(in srgb, var(--text) 72%, transparent);
   font-size: 0.88rem;
   font-weight: 550;
   transition: color 160ms ease;
@@ -108,12 +120,12 @@ body {
 
 .site-header__brand:focus-visible,
 .site-header__nav-link:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
 .site-header__nav-link:hover {
-  color: var(--gold-soft);
+  color: var(--accent);
 }
 
 @media (max-width: 640px) {

@@ -48,11 +48,12 @@ export default function GalleryArch() {
 
       const timeline = gsap.timeline({
         scrollTrigger: {
-          trigger: "[data-gallery-track]",
-          start: "top top+=76",
+          trigger: "[data-gallery-images]",
+          start: "center center",
           end: () => `+=${window.innerHeight * (images.length - 1)}`,
-          pin: "[data-gallery-images]",
+          pin: true,
           scrub: true,
+          anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       });
