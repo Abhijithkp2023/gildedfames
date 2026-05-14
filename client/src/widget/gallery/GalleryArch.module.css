@@ -1,0 +1,44 @@
+.imageColumn {
+  position: relative;
+  width: 100%;
+  max-width: 1040px;
+  height: clamp(360px, 72vh, 720px);
+  margin-inline: auto;
+}
+
+.imageCard {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  background-position: 50% 0%;
+  background-size: cover;
+  will-change: clip-path, background-position;
+}
+
+@media (max-width: 768px) {
+  .imageColumn {
+    height: clamp(340px, 68vh, 560px);
+  }
+
+  .imageCard {
+    border-radius: 1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .imageColumn {
+    height: clamp(300px, 62vh, 480px);
+  }
+
+  .imageCard {
+    border-radius: 0.75rem;
+  }
+}
