@@ -1,1 +1,1 @@
-export { useGsapViewportCleanup } from "./useGsapViewportCleanup";
+export { useGsapScope } from "./useGsapScope";

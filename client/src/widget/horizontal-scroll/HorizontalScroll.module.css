@@ -1,0 +1,46 @@
+.pinSection {
+  height: 100vh;
+  overflow: hidden;
+  background: var(--text);
+  color: var(--main-bg);
+}
+
+.pinWrap {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  align-items: center;
+  will-change: transform;
+}
+
+.panel {
+  width: min(72vw, 920px);
+  flex: 0 0 auto;
+  padding-inline: clamp(1rem, 5vw, 5rem);
+}
+
+.copyPanel {
+  width: min(72vw, 760px);
+}
+
+.imageCard {
+  height: min(78vh, 680px);
+  border: 1px solid color-mix(in srgb, var(--main-bg) 24%, transparent);
+  border-radius: 2rem;
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 30px 90px rgba(45, 42, 38, 0.3);
+}
+
+@media (max-width: 768px) {
+  .panel,
+  .copyPanel {
+    width: 86vw;
+    padding-inline: 1rem;
+  }
+
+  .imageCard {
+    height: min(70vh, 560px);
+    border-radius: 1.25rem;
+  }
+}

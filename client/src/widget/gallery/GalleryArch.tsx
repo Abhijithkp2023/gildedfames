@@ -2,7 +2,7 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGsapViewportCleanup } from "@/hooks";
+import { useGsapScope } from "@/hooks";
 import styles from "./GalleryArch.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -33,82 +33,74 @@ const galleryItems = [
 const backgroundColors = ["#f9ffe7", "#edf9ff", "#ffecf2", "#ffe8db"];
 
 export default function GalleryArch() {
-  const sectionRef = useGsapViewportCleanup<HTMLElement>(
-    () => {
-      const images = gsap.utils.toArray<HTMLElement>("[data-gallery-image]");
+  const sectionRef = useGsapScope<HTMLElement>((context) => {
+    const select = context.selector as <T extends Element>(selector: string) => T[];
+    const images = select<HTMLElement>("[data-gallery-image]");
+    const pinTarget = select<HTMLElement>("[data-gallery-images]")[0];
+    const background = select<HTMLElement>("[data-gallery-bg]")[0];
 
-      if (!images.length) {
+    if (!images.length || !pinTarget || !background) {
+      return;
+    }
+
+    gsap.set(images, {
+      backgroundPosition: "50% 0%",
+      clipPath: "inset(0% 0% 0% 0%)",
+    });
+
+    const timeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: pinTarget,
+        start: "center center",
+        end: () => `+=${window.innerHeight * (images.length - 1)}`,
+        pin: true,
+        scrub: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    images.forEach((image, index) => {
+      const nextImage = images[index + 1];
+
+      if (!nextImage) {
         return;
       }
 
-      gsap.set(images, {
-        backgroundPosition: "50% 0%",
-        clipPath: "inset(0% 0% 0% 0%)",
-      });
-
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: "[data-gallery-images]",
-          start: "center center",
-          end: () => `+=${window.innerHeight * (images.length - 1)}`,
-          pin: true,
-          scrub: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-
-      images.forEach((image, index) => {
-        const nextImage = images[index + 1];
-
-        if (!nextImage) {
-          return;
-        }
-
-        timeline
-          .to(
-            "[data-gallery-bg]",
-            {
-              backgroundColor: backgroundColors[index + 1],
-              duration: 1.4,
-              ease: "power2.inOut",
-            },
-            index,
-          )
-          .to(
-            image,
-            {
-              backgroundPosition: "50% 60%",
-              clipPath: "inset(0% 0% 100% 0%)",
-              duration: 1.4,
-              ease: "none",
-            },
-            index,
-          )
-          .to(
-            nextImage,
-            {
-              backgroundPosition: "50% 40%",
-              duration: 1.4,
-              ease: "none",
-            },
-            index,
-          );
-      });
-
-      return () => {
-        ScrollTrigger.getAll().forEach((trigger) => {
-          if (trigger.trigger?.closest("[data-gallery-track]")) {
-            trigger.kill();
-          }
-        });
-      };
-    },
-    { rootMargin: "180px 0px 180px 0px" },
-  );
+      timeline
+        .to(
+          background,
+          {
+            backgroundColor: backgroundColors[index + 1],
+            duration: 1.4,
+            ease: "power2.inOut",
+          },
+          index,
+        )
+        .to(
+          image,
+          {
+            backgroundPosition: "50% 60%",
+            clipPath: "inset(0% 0% 100% 0%)",
+            duration: 1.4,
+            ease: "none",
+          },
+          index,
+        )
+        .to(
+          nextImage,
+          {
+            backgroundPosition: "50% 40%",
+            duration: 1.4,
+            ease: "none",
+          },
+          index,
+        );
+    });
+  });
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden py-20" id="work">
+    <section ref={sectionRef} className="relative overflow-hidden py-20" id="work" data-gallery-root>
       <div className="absolute inset-0 bg-[#f9ffe7]" data-gallery-bg />
 
       <div className="wrap relative z-10" data-gallery-track>
